@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://r5fewf6jc1aa"]
+
+[ext_resource type="PackedScene" uid="uid://b6pjw6pg7ijxm" path="res://Mesh/Player/PlayerController.tscn" id="2_ecytd"]
+[ext_resource type="Script" uid="uid://0fj5aotulgae" path="res://Script/Entity_S/Player_S/Player.gd" id="2_kng65"]
+[ext_resource type="Script" uid="uid://csdkje50tqn70" path="res://Script/Camera_S/CameraControll.gd" id="3_kng65"]
+[ext_resource type="Script" uid="uid://d2ngujrrvvbf6" path="res://Script/State/StateMachine.gd" id="3_q2e3v"]
+[ext_resource type="Script" uid="uid://r853a0ck62d1" path="res://Script/Entity_S/Player_S/Player_Idle.gd" id="4_kld8x"]
+[ext_resource type="Script" uid="uid://bvvrfk7xxuobk" path="res://Script/Entity_S/Player_S/Player_Run.gd" id="5_kng65"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ecytd"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_q2e3v"]
+sky_material = SubResource("ProceduralSkyMaterial_ecytd")
+
+[sub_resource type="Environment" id="Environment_nwgsj"]
+background_mode = 2
+sky = SubResource("Sky_q2e3v")
+glow_enabled = true
+
+[node name="Sandbox" type="Node3D" unique_id=1896040569]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1833590524]
+environment = SubResource("Environment_nwgsj")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=359606885]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 13, 0)
+shadow_enabled = true
+
+[node name="Ground" type="Node3D" parent="." unique_id=146676296]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Ground" unique_id=1389656236]
+transform = Transform3D(28.615984, 0, 0, 0, 1, 0, 0, 0, 23.777355, 0, -0.75494385, 0)
+use_collision = true
+size = Vector3(1, 1.4901123, 1)
+
+[node name="Player" parent="." unique_id=252495571 node_paths=PackedStringArray("mesh") instance=ExtResource("2_ecytd")]
+collision_layer = 2
+script = ExtResource("2_kng65")
+mesh = NodePath(".")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Player" unique_id=1289774328]
+transform = Transform3D(1, 0, 0, 0, 0.7880108, 0.6156615, 0, -0.6156615, 0.7880108, 0, 0, 0)
+script = ExtResource("3_kng65")
+max_zoom = 30.0
+_target_length = 15.0
+
+[node name="Camera3D" type="Camera3D" parent="Player/SpringArm3D" unique_id=42101623]
+fov = 22.0
+
+[node name="StateMachine" type="Node3D" parent="Player" unique_id=1648171117]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+script = ExtResource("3_q2e3v")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node3D" parent="Player/StateMachine" unique_id=1442623960]
+script = ExtResource("4_kld8x")
+
+[node name="Run" type="Node3D" parent="Player/StateMachine" unique_id=1229098347]
+script = ExtResource("5_kng65")
+
+[node name="Attack" type="Node3D" parent="Player/StateMachine" unique_id=160322697]

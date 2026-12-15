@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://n0j6e1tgudor"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yqpiv"]
+albedo_color = Color(1, 1, 0.05490196, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_il8eo"]
+
+[node name="Node3D" type="Node3D" unique_id=1714474067]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=792780047]
+transform = Transform3D(0.2, 0, 0, 0, -8.742278e-09, 0.2, 0, -0.2, -8.742278e-09, 0, 0.96551645, 0)
+material_override = SubResource("StandardMaterial3D_yqpiv")
+mesh = SubResource("CapsuleMesh_il8eo")

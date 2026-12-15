@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b6pjw6pg7ijxm"]
+
+[ext_resource type="PackedScene" uid="uid://c11c5qwovriow" path="res://Mesh/KayKit_Adventurers_2.0_FREE/KayKit_Adventurers_2.0_FREE/Characters/fbx/Knight.fbx" id="1_vuhkd"]
+[ext_resource type="PackedScene" uid="uid://cgvreevvlnn8a" path="res://Mesh/KayKit_Adventurers_2.0_FREE/KayKit_Adventurers_2.0_FREE/Assets/fbx/sword_1handed.fbx" id="2_44neb"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_il8eo"]
+
+[node name="Player" type="CharacterBody3D" unique_id=252495571]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Knight" parent="." unique_id=447857995 instance=ExtResource("1_vuhkd")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=553098643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_il8eo")
+
+[node name="sword_1handed" parent="." unique_id=1498887063 instance=ExtResource("2_44neb")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.87037206, 1.1549168, -0.0035403587)
